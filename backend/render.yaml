@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ml-whatsapp-agent
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: America/Sao_Paulo
+    disk:
+      name: agent-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
